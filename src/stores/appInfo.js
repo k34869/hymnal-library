@@ -1,9 +1,9 @@
 import ConfirmDialog from '~/components/business/dialog/ConfirmDialog.vue';
 import { ref } from 'vue';
 import { name, version, author } from '../../package.json';
-import { compareVersion } from '~/utils/utils.js';
+import { compareVersion } from '~/utils/index.js';
 import { dialogStore } from '~/stores/dialog';
-import { persVer } from '~/utils/utils.js';
+import { persVer } from '~/utils/index.js';
 
 const appInfo = ref({
   name,

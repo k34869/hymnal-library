@@ -24,17 +24,6 @@ export function uniqueRandoms(min, max, count) {
 }
 
 /**
- * 通过字符串创建 Element
- * @param {string} string 元素字符串
- * @returns {Element} 元素
- */
-export function $(string) {
-  const container = document.createElement('div');
-  container.innerHTML = string;
-  return container;
-}
-
-/**
  * 版本号对比
  * @param {string} v1 版本1
  * @param {string} v2 版本2
@@ -110,26 +99,4 @@ export function persVer(initialValue, key = 'localState') {
   };
 
   return wrapper;
-}
-
-/**
- * 防抖函数
- * @param {Function} func - 需要防抖执行的函数
- * @param {number} wait - 延迟时间（毫秒）
- * @returns {Function} - 返回防抖后的函数
- */
-export function debounce(func, wait = 30) {
-  let timeout;
-
-  return function (...args) {
-    const context = this; // 保存当前上下文
-
-    // 如果之前有定时器，清除它（重置计时）
-    if (timeout) clearTimeout(timeout);
-
-    // 重新设置定时器
-    timeout = setTimeout(() => {
-      func.apply(context, args); // 执行原函数，保持 this 指向和参数传递
-    }, wait);
-  };
 }

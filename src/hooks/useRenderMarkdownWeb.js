@@ -1,13 +1,12 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { getMarkdownWeb, getFile } from '~/utils/library';
-import { useMarkedParse } from '~/hooks/useMarkedParse';
+import { markedParse } from '~/utils/markedParseWeb';
 import { useViewPortIn } from './useViewPortIn';
 import { cacheUrl, listenErrorUpdateCache } from '~/stores/cache';
 import { getDom } from '~/utils/dom';
 
-export function useRenderMarkdownWeb(selector) {
+export function useRenderMarkdown(selector) {
   const { viewPortIn } = useViewPortIn();
-  const { markedParse } = useMarkedParse();
   const elements = ref();
   const isLoading = ref(false);
   const pathString = ref('');

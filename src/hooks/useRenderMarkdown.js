@@ -1,7 +1,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
 import { getMarkdown, getFile } from '~/utils/library';
-import { useMarkedParse } from '~/hooks/useMarkedParse';
+import { markedParse } from '~/utils/markedParse';
 import { useViewPortIn } from './useViewPortIn';
 import { cacheUrl, listenErrorUpdateCache } from '~/stores/cache';
 import { getDom } from '~/utils/dom';
@@ -9,7 +9,6 @@ import { getDom } from '~/utils/dom';
 export function useRenderMarkdown(selector) {
   const route = useRoute();
   const { viewPortIn } = useViewPortIn();
-  const { markedParse } = useMarkedParse();
   const elements = ref();
   const isLoading = ref(false);
   const pathString = ref('');

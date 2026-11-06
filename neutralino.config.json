@@ -8,7 +8,7 @@
   "defaultMode": "window",
   "port": 54540,
   "documentRoot": "/desktop/resources/",
-  "url": "/",
+  "url": "http://localhost:5173/index-desktop.html",
   "enableServer": true,
   "enableNativeAPI": true,
   "tokenSecurity": "one-time",

@@ -1,6 +1,6 @@
 import { snackbar } from 'mdui';
 import { getFile } from '~/utils/library.js';
-import { persVer } from '~/utils/utils.js';
+import { persVer } from '~/utils/index.js';
 
 export let cacheUrl = persVer({}, 'cache');
 

@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <div class="search-from">
-      <Input ref="input" v-model="queryKey" title="搜索( / )" />
+      <Input ref="input" v-model="queryKey" title="搜索( Ctrl+K )" />
     </div>
     <div class="search-main">
       <FsList :data="fsList" :loading="isLoading" v-if="queryKey" />
@@ -21,7 +21,7 @@ import FsList from '~/components/business/FsList.vue';
 import { ref, watch, onActivated, onDeactivated, shallowRef } from 'vue'
 import { useRouter } from 'vue-router';
 import { search, data } from '~/hooks/useSearch';
-import { uniqueRandoms } from '~/utils/utils';
+import { uniqueRandoms } from '~/utils';
 import { useSaveScrollPosition } from '~/hooks/useSaveScrollPosition';
 import { useRecent } from '~/stores/recent';
 import { currentOpen } from '~/stores/currentOpen';
@@ -56,7 +56,7 @@ const fsList = ref({
 
 useSaveScrollPosition()
 useMousetrapBind({
-  '/': () => {
+  'ctrl+k': () => {
     setTimeout(() => {
       input.value.focus()
     }, 20);

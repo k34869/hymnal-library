@@ -10,13 +10,13 @@
 <script setup>
 import '~/assets/css/markedWeb.css'
 import 'mdui/components/button-icon.js';
-import { useRenderMarkdownWeb } from '~/hooks/useRenderMarkdownWeb'
+import { useRenderMarkdown } from '~/hooks/useRenderMarkdownWeb'
 
 defineOptions({
   name: 'markdown视图'
 })
 
-const { isLoading } = useRenderMarkdownWeb('.container .markdown-content')
+const { isLoading } = useRenderMarkdown('.container .markdown-content')
 </script>
 
 <style scoped>
