@@ -10,6 +10,7 @@ export const dialogStore = reactive({
   onSubmit: () => {},
   open(component, props = {}) {
     this.component = shallowRef(component);
+    document.body.style.overflow = 'hidden';
     this.props = props;
     this.isOpen = true;
   },
@@ -22,6 +23,7 @@ export const dialogStore = reactive({
       this.showButtons = false;
       this.onSubmit = () => {};
       this.component = null;
+      document.body.style.overflow = '';
     }, 200);
   },
 });

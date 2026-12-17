@@ -1,4 +1,6 @@
 apply plugin: 'com.android.application'
+def appProperties = new Properties();
+file("app.properties").withInputStream { appProperties.load(it) }
 
 android {
     namespace "com.k34869.hymnal.library"
@@ -7,8 +9,8 @@ android {
         applicationId "com.k34869.hymnal.library"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.1.4"
+        versionCode appProperties.getProperty('versionCode').toInteger()
+        versionName appProperties.getProperty('versionName')
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

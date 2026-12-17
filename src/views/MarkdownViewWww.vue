@@ -23,15 +23,6 @@ const { isLoading } = useRenderMarkdown('.container .markdown-content');
 .container {
   padding: 0px 10px;
 
-  .header {
-    @apply w-screen fixed flex justify-between items-center;
-    top: 0;
-    padding: calc(var(--safe-area-inset-top) + 5px) 8px 5px 8px;
-    box-shadow: var(--mdui-elevation-level2);
-    background-color: rgb(var(--mdui-color-surface-container));
-    z-index: 1;
-  }
-
   .markdown-content {
     @apply relative left-0 right-0 m-auto select-text;
     padding: calc(var(--safe-area-inset-top) + var(--safe-area-content-top)) 8px

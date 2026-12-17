@@ -25,6 +25,9 @@
     />
     <script src="https://cdn.jsdmirror.com/gh/k34869/hymnal-library@main/public/resources/fancybox.min.js"></script>
     <style>
+      footer {
+        padding: 10px 0;
+      }
       footer a {
         text-decoration: none;
         color: #6db7f8;
@@ -36,11 +39,33 @@
         color: rgb(252, 252, 252);
         text-align: center;
       }
+      footer .download {
+        text-align: center;
+      }
+      footer .download button {
+        background-color: rgba(37, 99, 235, 1);
+        border-radius: 0.375rem;
+        font-weight: 700;
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+        padding: 0.5rem 0.75rem;
+        color: rgba(248, 249, 250, 1);
+        outline: none;
+        border: none;
+        min-width: 150px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
     </style>
   </head>
   <body>
     <div id="app"></div>
     <footer>
+      <div class="download">
+        <a href="https://hymnal.timeic.top/home.html" target="_blank"
+          ><button>下载"诗歌库"App</button></a
+        >
+      </div>
       <p>
         联系邮箱:
         <a href="mailto:build17293@gmail.com" target="_parent"

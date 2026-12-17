@@ -6,22 +6,21 @@ export function useAutoHideBarAdaptation() {
   const isHideBottomBar = ref(false);
   const isHide = ref(false);
 
+  const hideBar = routeName => {
+    if (/(markdown视图)/.test(routeName)) {
+      isHide.value = true;
+      isHideBottomBar.value = false;
+    } else if (/(收藏夹详情|设置)/.test(routeName)) {
+      isHide.value = false;
+      isHideBottomBar.value = true;
+    } else {
+      isHide.value = false;
+      isHideBottomBar.value = false;
+    }
+  };
+
   onBeforeMount(() => {
-    watch(
-      () => route.name,
-      value => {
-        if (/(markdown视图)/.test(value)) {
-          isHide.value = true;
-          isHideBottomBar.value = false;
-        } else if (/(收藏夹详情|设置)/.test(value)) {
-          isHide.value = false;
-          isHideBottomBar.value = true;
-        } else {
-          isHide.value = false;
-          isHideBottomBar.value = false;
-        }
-      },
-    );
+    watch(() => route.name, hideBar);
 
     // #ifdef MOBILE
     let isOrientationChange = false;
@@ -42,7 +41,7 @@ export function useAutoHideBarAdaptation() {
             orientation = window.matchMedia('(orientation: landscape)').matches;
             setTimeout(() => {
               if (document.documentElement.clientWidth >= 577) {
-                isHideBottomBar.value = false;
+                hideBar(route.name);
               }
               isOrientationChange = false;
             }, 20);

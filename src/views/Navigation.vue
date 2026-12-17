@@ -21,7 +21,7 @@
 import 'mdui/components/card.js';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { useSearch } from '~/hooks/useSearch';
+import { search } from '~/stores/search';
 import { useRecent } from '~/stores/recent';
 import { snackbar } from 'mdui/functions/snackbar.js';
 import { currentOpen } from '~/stores/currentOpen';
@@ -29,7 +29,6 @@ import { useMousetrapBind } from '~/hooks/useMousetrapBind';
 
 const router = useRouter();
 const recentStore = useRecent();
-const { search } = useSearch();
 const toNumber = ref('0');
 const inCategory = ref('大本诗歌');
 const isAdditional = ref(false);

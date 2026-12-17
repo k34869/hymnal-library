@@ -5,17 +5,18 @@
   "version": "1.1.5",
   "type": "module",
   "scripts": {
+    "serve:www": "cross-env VITE_TARGET=www vite",
     "serve:mobile": "cross-env VITE_TARGET=mobile vite",
     "serve:desktop": "cross-env VITE_TARGET=desktop vite",
     "build:www": "cross-env VITE_TARGET=www vite build",
     "build:mobile": "cross-env VITE_TARGET=mobile vite build",
     "build:desktop": "cross-env VITE_TARGET=desktop vite build",
-    "sync": "cap-sync-version && cap sync",
-    "sync:android": "cap-sync-version --android && cap sync android",
-    "sync:ios": "cap-sync-version --ios && cap sync ios",
     "start:android": "cap run android",
     "start:ios": "cap run ios",
-    "start:desktop": "neu run"
+    "start:desktop": "neu run",
+    "sync": "cap-sync-version && cap sync",
+    "sync:android": "cap-sync-version --android && cap sync android",
+    "sync:ios": "cap-sync-version --ios && cap sync ios"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^7.1.0",
