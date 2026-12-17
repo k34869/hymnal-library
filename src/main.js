@@ -5,13 +5,19 @@ import App from './App.vue';
 import router from '~/router';
 
 // #ifdef MOBILE
-import { SwipeBackPlugin } from 'capacitor-swipe-back-plugin';
+import 'capacitor-swipe-back-plugin';
 
 if (!window.Capacitor.isNativePlatform()) {
   throw new Error('not native platform, Unable to initialize.');
 }
 if (Capacitor.getPlatform() === 'ios') {
-  SwipeBackPlugin.enable();
+  Capacitor.Plugins.SwipeBackPlugin.enableSwipeBack()
+    .then(() => {
+      console.log('Swipe back enabled successfully');
+    })
+    .catch(error => {
+      console.error('Error enabling swipe back: ', error);
+    });
 }
 // #endif
 
