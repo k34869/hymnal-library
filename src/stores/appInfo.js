@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { name, version, author } from '../../package.json';
 import { compareVersion } from '~/utils/index.js';
 import { dialogStore } from '~/stores/dialog';
-import { persVer } from '~/utils/index.js';
+import { snackbar } from 'mdui/functions/snackbar.js';
 
 const appInfo = ref({
   name,
@@ -11,62 +11,60 @@ const appInfo = ref({
   author,
 });
 
-const isWait = ref(false);
-const nextWeekNow = persVer(1792643947686, 'nextWeekNow');
-const latestVersion = persVer(appInfo.value.version, 'latestVersion');
-const isUpdate = ref(
-  compareVersion(latestVersion.value, appInfo.value.version),
-);
-
-function openUpdateDialog() {
-  dialogStore.title = '更新';
-  dialogStore.open(ConfirmDialog, {
-    message: '有新版本可用，是否前往下载?',
-  });
-  dialogStore.onSubmit = () => {
-    window.open(
-      `https://mfbt5siz.cn-nb1.rainapp.top/d/hymnal-library/%E8%AF%97%E6%AD%8C%E5%BA%93${window.platformEndName}`,
-      '_blank',
-    );
-  };
-}
+localStorage.prevTimeStamp = '1797232934829';
 
 /**
  * 检查更新
- * @param {boolean} [force=false] 是否强制检查更新( 默认一周检查一次 )
+ * @param {number} [timeInterval=48] 时间间隔( hours )
+ * @param {boolean} [enableToast=false] 是否开启 Toast 提示
  * @returns {void}
  */
-function checkUpdate(force = false) {
-  const currentNow = Date.now();
-  if (currentNow > nextWeekNow.value || force === true) {
-    isWait.value = true;
+function checkUpdate(timeInterval = 48, enableToast = false) {
+  const currentTimeStamp = Date.now();
+  const timeDiffHours =
+    (currentTimeStamp - localStorage.prevTimeStamp) / 3600000;
+
+  if (timeDiffHours > timeInterval) {
     fetch('https://api.github.com/repos/k34869/hymnal-library/releases/latest')
       .then(response => {
         if (response.ok) {
+          localStorage.prevTimeStamp = currentTimeStamp;
           response.json().then(({ tag_name: version }) => {
             if (compareVersion(version, appInfo.value.version) === 1) {
-              latestVersion.value = version;
-              isUpdate.value = true;
-              isWait.value = false;
-              openUpdateDialog();
+              dialogStore.title = '更新';
+              dialogStore.open(ConfirmDialog, {
+                message: '有新版本可用，是否前往下载?',
+              });
+              dialogStore.onSubmit = () => {
+                window.open(
+                  `https://mfbt5siz.cn-nb1.rainapp.top/d/hymnal-library/%E8%AF%97%E6%AD%8C%E5%BA%93${window.platformEndName}`,
+                  '_blank',
+                );
+              };
+            } else {
+              if (enableToast)
+                snackbar({
+                  message: '🔔已是最新版',
+                  autoCloseDelay: 3000,
+                });
             }
           });
         } else {
-          isWait.value = false;
+          if (enableToast)
+            snackbar({
+              message: `❌${response.url} ${response.status}`,
+              autoCloseDelay: 3000,
+            });
         }
       })
-      .catch(() => {
-        isWait.value = false;
+      .catch(error => {
+        if (enableToast)
+          snackbar({
+            message: `❌${error.message}`,
+            autoCloseDelay: 3000,
+          });
       });
-    if (force === false) nextWeekNow.value = currentNow + 604800000;
   }
 }
 
-export {
-  appInfo,
-  checkUpdate,
-  latestVersion,
-  isWait,
-  isUpdate,
-  openUpdateDialog,
-};
+export { appInfo, checkUpdate };

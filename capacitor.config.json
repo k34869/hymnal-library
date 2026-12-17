@@ -3,6 +3,7 @@
   "appName": "诗歌库",
   "webDir": "dist",
   "server": {
-    "cleartext": true
+    "cleartext": true,
+    "url": "http://localhost:5173"
   }
 }

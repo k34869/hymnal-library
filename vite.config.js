@@ -1,53 +1,38 @@
 import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import fs from 'fs';
 import path from 'path';
 import WindiCSS from 'vite-plugin-windicss';
+import afterBuild from './plugins/afterBuild';
+import {
+  conditionalCompile,
+  htmlConditionalCompile,
+} from './plugins/conditionalCompile';
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   let outDir;
-  if (env.target === 'web') outDir = 'www';
-  else if (env.target === 'desktop') outDir = 'desktop/resources';
-  else outDir = 'dist';
-
-  const afterBuildPlugin = () => {
-    return {
-      name: 'after-build',
-      apply: 'build',
-
-      async closeBundle() {
-        if (env.target === 'web') {
-          fs.copyFileSync(
-            path.resolve(process.cwd(), 'home.html'),
-            path.resolve(process.cwd(), 'www/home.html'),
-          );
-        }
-        fs.renameSync(
-          path.resolve(
-            process.cwd(),
-            `${outDir}/index-${env.target ?? 'mobile'}.html`,
-          ),
-          path.resolve(process.cwd(), `${outDir}/index.html`),
-        );
-      },
-    };
-  };
+  if (env.VITE_TARGET === 'www') {
+    outDir = 'www';
+  } else if (env.VITE_TARGET === 'desktop') {
+    outDir = 'desktop/resources';
+  } else {
+    outDir = 'dist';
+  }
 
   return {
     // 构建后的资源路径使用相对路径
     base:
-      env.target === 'web'
+      env.VITE_TARGET === 'www' && command === 'build'
         ? 'https://cdn.jsdmirror.com/gh/k34869/hymnal-library@main/www/'
         : './',
     build: {
-      outDir: outDir,
+      outDir,
       rollupOptions: {
-        input: path.resolve(
-          process.cwd(),
-          `index-${env.target ?? 'mobile'}.html`,
-        ),
+        input:
+          env.VITE_TARGET === 'www'
+            ? path.resolve(process.cwd(), 'www.html')
+            : path.resolve(process.cwd(), 'index.html'),
         output: {
           // 合并 Chunks
           manualChunks() {
@@ -55,7 +40,7 @@ export default defineConfig(({ mode }) => {
           },
         },
       },
-      copyPublicDir: env.target === 'web' ? false : true,
+      copyPublicDir: env.VITE_TARGET === 'www' ? false : true,
     },
     plugins: [
       vue({
@@ -67,12 +52,26 @@ export default defineConfig(({ mode }) => {
         },
       }),
       WindiCSS(),
-      afterBuildPlugin(),
+      afterBuild(outDir, env.VITE_TARGET),
+      conditionalCompile({
+        WWW: env.VITE_TARGET === 'www',
+        MOBILE: env.VITE_TARGET === 'mobile' || env.VITE_TARGET === undefined,
+        DESKTOP: env.VITE_TARGET === 'desktop',
+      }),
+      htmlConditionalCompile({
+        WWW: env.VITE_TARGET === 'www',
+        MOBILE: env.VITE_TARGET === 'mobile' || env.VITE_TARGET === undefined,
+        DESKTOP: env.VITE_TARGET === 'desktop',
+      }),
     ],
     resolve: {
       alias: {
         '~': path.resolve(__dirname, 'src'),
       },
+    },
+    server: {
+      host: '0.0.0.0',
+      port: 5173,
     },
   };
 });

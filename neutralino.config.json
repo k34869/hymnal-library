@@ -8,9 +8,10 @@
   "defaultMode": "window",
   "port": 54540,
   "documentRoot": "/desktop/resources/",
-  "url": "http://localhost:5173/index-desktop.html",
+  "url": "http://localhost:5173",
   "enableServer": true,
   "enableNativeAPI": true,
+  "dataLocation": "system",
   "tokenSecurity": "one-time",
   "nativeAllowList": ["app.*", "os.*", "event.*", "window.*", "computer.*"],
   "modes": {
@@ -38,8 +39,8 @@
   "cli": {
     "binaryName": "hymnal-library",
     "resourcesPath": "/desktop/resources",
-    "binaryVersion": "6.10.0",
-    "clientVersion": "6.10.0",
+    "binaryVersion": "5.5.0",
+    "clientVersion": "5.5.0",
     "distributionPath": "/desktop/dist"
   },
   "logging": {

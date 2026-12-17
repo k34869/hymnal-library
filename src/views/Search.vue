@@ -7,7 +7,8 @@
       <FsList :data="fsList" :loading="isLoading" v-if="queryKey" />
       <div class="random-rec" v-else>
         <mdui-chip v-for="e in randomRec" @click="openMarkdown(data[e])">{{
-          data[e].name }}</mdui-chip>
+          data[e].name
+        }}</mdui-chip>
       </div>
     </div>
   </div>
@@ -18,64 +19,68 @@ import 'mdui/components/chip.js';
 import 'mdui/components/tooltip.js';
 import Input from '~/components/common/Input.vue';
 import FsList from '~/components/business/FsList.vue';
-import { ref, watch, onActivated, onDeactivated, shallowRef } from 'vue'
+import { ref, watch, onActivated, onDeactivated, shallowRef } from 'vue';
 import { useRouter } from 'vue-router';
-import { search, data } from '~/hooks/useSearch';
+import { useSearch } from '~/hooks/useSearch';
 import { uniqueRandoms } from '~/utils';
 import { useSaveScrollPosition } from '~/hooks/useSaveScrollPosition';
 import { useRecent } from '~/stores/recent';
 import { currentOpen } from '~/stores/currentOpen';
 import { useMousetrapBind } from '~/hooks/useMousetrapBind';
 
-const input = shallowRef(null)
-const router = useRouter()
-const recentStore = useRecent()
-let randomRec = ref(uniqueRandoms(0, data.length, 15))
+const input = shallowRef(null);
+const router = useRouter();
+const recentStore = useRecent();
+const { search, data } = useSearch();
+let randomRec = ref(uniqueRandoms(0, data.length, 15));
 
-const openMarkdown = (item) => {
+const openMarkdown = item => {
   recentStore.add({
     path: item.path,
     type: item.type,
     name: item.name,
-    description: item.description
-  })
+    description: item.description,
+  });
   currentOpen.data = {
     path: item.path,
     name: item.name,
-    description: item.description
-  }
-  router.push(`/markdown-view?path=${item.path}`)
-}
+    description: item.description,
+  };
+  router.push(`/markdown-view?path=${item.path}`);
+};
 
-const queryKey = ref('')
-const isLoading = ref(false)
+const queryKey = ref('');
+const isLoading = ref(false);
 const fsList = ref({
   type: 'map-default',
-  list: null
-})
+  list: null,
+});
 
-useSaveScrollPosition()
+useSaveScrollPosition();
 useMousetrapBind({
   'ctrl+k': () => {
     setTimeout(() => {
-      input.value.focus()
+      input.value.focus();
     }, 20);
-  }
-})
+  },
+});
 
-let stop
+let stop;
 onActivated(() => {
-  stop = watch(() => queryKey.value, (value) => {
-    isLoading.value = false
-    setTimeout(() => {
-      const results = search(value)
-      fsList.value.list = results
-      isLoading.value = true
-    }, 0);
-  })
-})
+  stop = watch(
+    () => queryKey.value,
+    value => {
+      isLoading.value = false;
+      setTimeout(() => {
+        const results = search(value);
+        fsList.value.list = results;
+        isLoading.value = true;
+      }, 0);
+    },
+  );
+});
 
-onDeactivated(() => stop)
+onDeactivated(() => stop);
 </script>
 
 <style scoped>

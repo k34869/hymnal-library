@@ -10,6 +10,7 @@ export const useFavorites = defineStore(
   'favorites',
   () => {
     const inFavoriteName = ref('默认收藏夹');
+
     const favorites = ref({
       type: 'map-favorite',
       list: [

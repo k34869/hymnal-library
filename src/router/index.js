@@ -7,9 +7,11 @@ import Search from '~/views/Search.vue';
 import Navigation from '~/views/Navigation.vue';
 import MarkdownView from '~/views/MarkdownView.vue';
 import Settings from '~/views/Settings.vue';
+import { applyExclude } from '~/stores/keepAliveExclude';
+// #ifdef MOBILE
 import { App as NativeApp } from '@capacitor/app';
 import { dialogStore } from '~/stores/dialog';
-import { applyExclude } from '~/stores/keepAliveExclude';
+// #endif
 
 const routes = [
   {
@@ -88,22 +90,36 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from) => {
+  let name = to.name;
   if (
-    (from.name === '收藏夹详情' && to.name === 'markdown视图') ||
-    (to.name === '收藏夹详情' && from.name === 'markdown视图')
+    (from.name === '收藏夹详情' && name === 'markdown视图') ||
+    (name === '收藏夹详情' && from.name === 'markdown视图')
   ) {
     applyExclude(2);
   } else {
     applyExclude(1);
   }
+
+  // #ifdef DESKTOP
+  if (name === 'markdown视图') name = to.query.path.split('/').slice(-1)[0];
+  Neutralino.window.setTitle(`${name ? name + ' - ' : ''}诗歌库`);
+  // #endif
   return true;
 });
 
+// #ifdef MOBILE
 // 开启设备硬件返回功能
 NativeApp.addListener('backButton', ({ canGoBack }) => {
   if (canGoBack) {
     if (dialogStore.isOpen) {
       dialogStore.close();
+    } else if (
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement
+    ) {
+      document.exitFullscreen();
     } else {
       router.back();
     }
@@ -111,5 +127,6 @@ NativeApp.addListener('backButton', ({ canGoBack }) => {
     NativeApp.minimizeApp();
   }
 });
+// #endif
 
 export default router;

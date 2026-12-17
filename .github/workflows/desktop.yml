@@ -22,13 +22,12 @@ jobs:
 
       - name: Build Web Assets
         run: |
-          echo "target = 'desktop'" > .env
-          npm run build
+          npm run build:desktop
 
       - name: Build Desktop
         run: |
-          node ./plugins/sync-neutralino-version.mjs
-          npx neu build --embed-resources
+          node ./plugins/syncNeutralinoVersion.mjs
+          npx neu build
           tar -cvzf apps.tar.gz ./desktop/dist/hymnal-library/*
 
       - name: Upload Binary File

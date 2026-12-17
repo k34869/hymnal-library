@@ -131,7 +131,6 @@ body {
   }
 }
 
-img[src="/resources/transparent.png"],
 .skeleton {
   overflow: hidden;
   background: linear-gradient(

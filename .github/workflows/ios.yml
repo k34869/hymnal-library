@@ -22,8 +22,8 @@ jobs:
 
       - name: Build Web Assets
         run: |
-          echo "target = 'mobile'" > .env
-          npm run build
+          node ./plugins/syncBeforeMobile.js
+          npm run build:mobile
 
       - name: Prepare Capacitor iOS Project
         run: npm run sync:ios

@@ -19,7 +19,3 @@
 - [x] Windows
 - [x] Linux
 - [x] macOS
-
-## 下载安装
-
-可以从 [Releases](https://github.com/k34869/hymnal-library/releases) 下载安装，或通过 [Github Actions](https://github.com/k34869/hymnal-library/actions) 云端编译构建进行下载安装

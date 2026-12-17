@@ -23,7 +23,7 @@ export function useAutoHideBarAdaptation() {
       },
     );
 
-    // 安卓设备输入法弹出布局适配
+    // #ifdef MOBILE
     let isOrientationChange = false;
     let originHeight = document.documentElement.clientHeight;
     let orientation = window.matchMedia('(orientation: landscape)').matches;
@@ -41,22 +41,27 @@ export function useAutoHideBarAdaptation() {
             isOrientationChange = true;
             orientation = window.matchMedia('(orientation: landscape)').matches;
             setTimeout(() => {
+              if (document.documentElement.clientWidth >= 577) {
+                isHideBottomBar.value = false;
+              }
               isOrientationChange = false;
             }, 20);
             return;
           }
-
-          if (originHeight <= resizeHeight) {
-            // Android 键盘收起后操作
-            isHideBottomBar.value = false;
-          } else {
-            // Android 键盘弹起后操作
-            isHideBottomBar.value = true;
+          if (document.documentElement.clientWidth < 577) {
+            if (originHeight <= resizeHeight) {
+              // Android 键盘收起后操作
+              isHideBottomBar.value = false;
+            } else {
+              // Android 键盘弹起后操作
+              isHideBottomBar.value = true;
+            }
           }
         }
       },
       false,
     );
+    // #endif
   });
 
   return { isHide, isHideBottomBar };

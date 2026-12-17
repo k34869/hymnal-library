@@ -1,4 +1,4 @@
-import { ref, computed, watchEffect } from 'vue';
+import { ref, computed, watchEffect, watch } from 'vue';
 import { defineStore } from 'pinia';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { SafeArea } from '@capacitor-community/safe-area';
@@ -10,6 +10,10 @@ export const useSettings = defineStore(
     const isDarkWithSystem = ref(true);
     const isScreenAlways = ref(true);
     const setupPageName = ref('资料库');
+    const color = ref({
+      name: '默认',
+      hex: '#4A4458',
+    });
     const mduiThemeName = computed(() =>
       isDarkWithSystem.value
         ? 'mdui-theme-auto'
@@ -44,15 +48,34 @@ export const useSettings = defineStore(
       isScreenAlways.value ? KeepAwake.keepAwake() : KeepAwake.allowSleep(),
     );
 
+    let prevMduiThemeName;
     watchEffect(() => {
-      document.documentElement.setAttribute('class', mduiThemeName.value);
+      if (prevMduiThemeName) {
+        document.documentElement.classList.remove(prevMduiThemeName);
+      }
+      document.documentElement.classList.add(mduiThemeName.value);
+      prevMduiThemeName = mduiThemeName.value;
       initSafeArea();
+    });
+
+    let prevColorClass;
+    watchEffect(() => {
+      if (!color.value.class) {
+        document.documentElement.classList.remove(prevColorClass);
+        return;
+      }
+      if (prevColorClass) {
+        document.documentElement.classList.remove(prevColorClass);
+      }
+      document.documentElement.classList.add(color.value.class);
+      prevColorClass = color.value.class;
     });
 
     return {
       isDark,
       isDarkWithSystem,
       isScreenAlways,
+      color,
       setupPageName,
       mduiThemeName,
     };

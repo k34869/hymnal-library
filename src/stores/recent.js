@@ -1,12 +1,14 @@
-import { ref } from "vue";
-import { defineStore } from "pinia";
+import { ref } from 'vue';
+import { defineStore } from 'pinia';
 
 export const useRecent = defineStore(
-  "recent",
+  'recent',
   () => {
     const list = ref([]);
-    const recentLength = 35;
-    const find = (path) => {
+
+    const listMaxLength = 35;
+
+    const find = path => {
       let index;
       for (let i = 0; i < list.value.length; i++) {
         if (list.value[i].path === path) {
@@ -17,17 +19,17 @@ export const useRecent = defineStore(
       return index;
     };
 
-    const remove = (path) => {
+    const remove = path => {
       const index = find(path);
-      if (typeof index === "number") {
+      if (typeof index === 'number') {
         list.value.splice(index, 1);
       }
     };
 
-    const add = (item) => {
+    const add = item => {
       if (item) {
         remove(item.path);
-        if (list.value.length >= recentLength) {
+        if (list.value.length >= listMaxLength) {
           list.value.pop();
         }
         list.value.unshift(item);
@@ -44,5 +46,5 @@ export const useRecent = defineStore(
       clear,
     };
   },
-  { persist: true }
+  { persist: true },
 );

@@ -1,5 +1,9 @@
 <template>
-  <div class="layout" :class="{ hide: isHide, hideBottomBar: isHideBottomBar }">
+  <div
+    class="layout"
+    :class="{ hide: isHide, hideBottomBar: isHideBottomBar }"
+    @contextmenu.prevent
+  >
     <div class="container">
       <div class="side-app-bar">
         <SideBar />
@@ -24,7 +28,10 @@
     </div>
   </div>
   <Dialog>
-    <component :is="dialogStore.component" v-bind="dialogStore.props"></component>
+    <component
+      :is="dialogStore.component"
+      v-bind="dialogStore.props"
+    ></component>
   </Dialog>
 </template>
 
@@ -37,12 +44,12 @@ import { dialogStore } from '~/stores/dialog';
 import { useAutoHideBarAdaptation } from './hooks/useAutoHideBarAdaptation.js';
 import { keepAliveExclude } from './stores/keepAliveExclude.js';
 
-const { isHide, isHideBottomBar } = useAutoHideBarAdaptation()
+const { isHide, isHideBottomBar } = useAutoHideBarAdaptation();
 </script>
 
 <style scoped>
 .layout {
-  height: calc(100vh + 1px);
+  height: 100vh;
 
   .container {
     .side-app-bar {
@@ -55,7 +62,8 @@ const { isHide, isHideBottomBar } = useAutoHideBarAdaptation()
 
     main {
       @apply overflow-y-auto;
-      height: calc(100vh - (var(--safe-area-inset-bottom) + 5rem));
+      height: 100vh;
+      padding-bottom: calc(var(--safe-area-inset-bottom) + 5rem);
 
       .top-app-bar {
         @apply relative w-full;
@@ -89,12 +97,6 @@ const { isHide, isHideBottomBar } = useAutoHideBarAdaptation()
         height: 0px;
       }
     }
-
-    .container {
-      main {
-        height: 100vh !important;
-      }
-    }
   }
 
   &.hideBottomBar {
@@ -107,18 +109,11 @@ const { isHide, isHideBottomBar } = useAutoHideBarAdaptation()
       flex: 0;
       transform: translateX(-240px);
     }
-
-    .container {
-      main {
-        height: 100vh;
-        padding-bottom: var(--safe-area-inset-bottom);
-      }
-    }
   }
 }
 
 @media only screen and (min-width: 577px) {
-  .layout>.container {
+  .layout > .container {
     display: flex;
 
     .side-app-bar {
@@ -145,7 +140,7 @@ const { isHide, isHideBottomBar } = useAutoHideBarAdaptation()
 }
 
 @media only screen and (min-width: 769px) {
-  .layout>.container {
+  .layout > .container {
     display: flex;
 
     .side-app-bar {
