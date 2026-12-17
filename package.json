@@ -25,7 +25,7 @@
     "@capacitor/core": "^7.4.3",
     "@capacitor/ios": "^7.6.9",
     "@capacitor/share": "^7.0.4",
-    "capacitor-swipe-back-plugin": "^4.0.0",
+    "capacitor-swipe-back-plugin": "^3.0.0",
     "flexsearch": "^0.8.212",
     "marked": "^16.4.1",
     "mdui": "^2.1.4",

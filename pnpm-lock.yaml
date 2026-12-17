@@ -30,8 +30,8 @@ importers:
         specifier: ^7.0.4
         version: 7.0.4(@capacitor/core@7.4.4)
       capacitor-swipe-back-plugin:
-        specifier: ^4.0.0
-        version: 4.0.0(@capacitor/core@7.4.4)
+        specifier: ^3.0.0
+        version: 3.0.0(@capacitor/core@7.4.4)
       flexsearch:
         specifier: ^0.8.212
         version: 0.8.212
@@ -889,10 +889,10 @@ packages:
     engines: {node: ^14.8.0 || >=16.0.0}
     hasBin: true
 
-  capacitor-swipe-back-plugin@4.0.0:
-    resolution: {integrity: sha512-bsF5KsU55DFV6GTaE/t9peSlj7cRlMjb4Kq8aPrUv4Mbi6/V+OsqIMvQ8Myd/+pOt70I064D1fdwalQn03QqcQ==}
+  capacitor-swipe-back-plugin@3.0.0:
+    resolution: {integrity: sha512-rPNDIBpY8lrPVlWH6ta4+fsUSmtNZZH0RCKsvsuhcGMZJLKCbgSaokP5U/FH+nXlfZ8S1dQi76u5qWI/gWyVkw==}
     peerDependencies:
-      '@capacitor/core': ^8.0.0
+      '@capacitor/core': ^7.0.0
 
   chalk@2.4.2:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
@@ -3595,7 +3595,7 @@ snapshots:
       read-pkg: 8.1.0
       simple-plist: 1.3.1
 
-  capacitor-swipe-back-plugin@4.0.0(@capacitor/core@7.4.4):
+  capacitor-swipe-back-plugin@3.0.0(@capacitor/core@7.4.4):
     dependencies:
       '@capacitor/core': 7.4.4
 
