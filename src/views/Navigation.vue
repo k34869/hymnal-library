@@ -127,7 +127,7 @@ const gridOptions = [
 const repairSN = () => {
   const t = ['唱诗人', '青年诗歌', '新歌颂咏', '儿童诗歌'];
 
-  if (t.includes(inCategory.value)) {
+  if (t.includes(inCategory.value) && !isAdditional.value) {
     return toNumber.value.padStart(3, '0');
   }
   return toNumber.value;
@@ -184,7 +184,11 @@ const action = option => {
     isAdditional.value = false;
   } else if (type === 'additional') {
     isAdditional.value = true;
-    inPrefix = content;
+    if (inPrefix === 'Q') {
+      inPrefix += content;
+    } else {
+      inPrefix = content;
+    }
   } else if (type === 'submit') {
     submit();
   }

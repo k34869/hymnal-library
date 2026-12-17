@@ -69,7 +69,7 @@ useMousetrapBind({
   padding: calc(var(--safe-area-inset-top) + 5px) 8px 5px 8px;
   box-shadow: var(--mdui-elevation-level2);
   background-color: rgb(var(--mdui-color-surface-container));
-  z-index: 1;
+  z-index: 2;
 }
 
 .markdown-content {

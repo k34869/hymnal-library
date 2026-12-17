@@ -32,8 +32,8 @@ async function initSearch() {
       console.log('FlexSearch：已恢复 IndexedDB 缓存');
       return index;
     }
-  } catch (error) {
-    console.warn('索引缓存恢复失败，重新构建', error);
+  } catch {
+    console.warn('索引缓存恢复失败，重新构建');
   }
 
   // 重新构建索引
@@ -46,8 +46,8 @@ async function initSearch() {
     await saveIndex(index);
 
     console.log('FlexSearch：索引构建完成并已缓存');
-  } catch (error) {
-    console.warn('索引缓存保存失败', error);
+  } catch {
+    console.warn('索引缓存保存失败');
   }
 
   return index;

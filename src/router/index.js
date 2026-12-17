@@ -100,6 +100,12 @@ router.beforeEach((to, from) => {
     applyExclude(1);
   }
 
+  // #ifdef MOBILE
+  if (dialogStore.isOpen && window.__Platform__ === 'ios') {
+    dialogStore.close();
+  }
+  // #endif
+
   // #ifdef DESKTOP
   if (name === 'markdown视图') name = to.query.path.split('/').slice(-1)[0];
   Neutralino.window.setTitle(`${name ? name + ' - ' : ''}诗歌库`);
