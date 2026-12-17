@@ -45,13 +45,12 @@ jobs:
           mkdir -p build/ipa/Payload
           cp -R build/DerivedData/Build/Products/Release-iphoneos/App.app \
             build/ipa/Payload/App.app
-          /usr/bin/zip -qry ./App-unsigned.ipa build/ipa/Payload
-          mv ./App-unsigned.ipa app-release-unsigned.ipa
+          /usr/bin/zip -qry ./app-release-unsigned.ipa build/ipa/Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: hymnal-library-ios-ipa
-          path: App-unsigned.ipa
+          path: app-release-unsigned.ipa
           if-no-files-found: error
           retention-days: 7
