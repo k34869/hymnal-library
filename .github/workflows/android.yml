@@ -48,7 +48,7 @@ jobs:
 
       - name: Build Web Assets
         run: |
-          node ./plugins/syncBeforeMobile.js
+          node ./plugins/syncBeforeMobile.mjs
           npm run build:mobile
 
       - name: Prepare Capacitor Android Project
