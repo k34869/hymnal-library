@@ -28,6 +28,8 @@ jobs:
         run: |
           node ./plugins/syncNeutralinoVersion.mjs
           npx neu build
+          cp ./neutralino.config.json ./desktop/dist/hymnal-library/
+          cp ./1024-mac.png ./desktop/dist/hymnal-library/icon.png
           tar -cvzf apps.tar.gz ./desktop/dist/hymnal-library/*
 
       - name: Upload Binary File

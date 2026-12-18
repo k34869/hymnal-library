@@ -13,7 +13,7 @@
   "enableNativeAPI": true,
   "dataLocation": "system",
   "tokenSecurity": "one-time",
-  "nativeAllowList": ["app.*", "os.*", "event.*", "window.*", "computer.*"],
+  "nativeAllowList": ["app.*", "event.*", "window.*", "computer.*"],
   "modes": {
     "window": {
       "title": "诗歌库",
