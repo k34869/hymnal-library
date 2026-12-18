@@ -21,7 +21,7 @@
 import 'mdui/components/card.js';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { search } from '~/stores/search';
+import { useSearch } from '~/hooks/useSearch';
 import { useRecent } from '~/stores/recent';
 import { snackbar } from 'mdui/functions/snackbar.js';
 import { currentOpen } from '~/stores/currentOpen';
@@ -29,6 +29,7 @@ import { useMousetrapBind } from '~/hooks/useMousetrapBind';
 
 const router = useRouter();
 const recentStore = useRecent();
+const { search } = useSearch();
 const toNumber = ref('0');
 const inCategory = ref('大本诗歌');
 const isAdditional = ref(false);
@@ -155,17 +156,25 @@ const backspaceNumber = () => {
 };
 
 const submit = () => {
-  const res = search(`${inPrefix}${repairSN()}`, ['name'], false);
-  const results = res.filter(item => item.category === inCategory.value);
+  search(
+    {
+      query: `${inPrefix}${repairSN()}`,
+      field: ['name'],
+      isHighlight: false,
+    },
+    res => {
+      const results = res.filter(item => item.category === inCategory.value);
 
-  if (results.length === 0 || toNumber.value == '0') {
-    snackbar({
-      message: `⚠️没有查询到结果`,
-      autoCloseDelay: 3000,
-    });
-  } else if (results.length > 0) {
-    openMarkdown(results[0]);
-  }
+      if (results.length === 0 || toNumber.value == '0') {
+        snackbar({
+          message: `⚠️没有查询到结果`,
+          autoCloseDelay: 3000,
+        });
+      } else if (results.length > 0) {
+        openMarkdown(results[0]);
+      }
+    },
+  );
 };
 
 const action = option => {

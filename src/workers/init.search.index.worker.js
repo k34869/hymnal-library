@@ -1,5 +1,4 @@
 import { Document } from 'flexsearch';
-import { data } from '../assets/json/db.json';
 
 const index = new Document({
   document: {
@@ -15,12 +14,6 @@ const index = new Document({
       .split(/[\p{Z}\p{S}\p{P}\p{C}]+/u),
   resolution: 9,
 });
-
-for (const item of data) {
-  requestIdleCallback(() => {
-    index.add(item);
-  });
-}
 
 function search(query, field = ['name', 'description'], isHighlight = true) {
   const maps = {};
@@ -48,4 +41,24 @@ function search(query, field = ['name', 'description'], isHighlight = true) {
   return Object.values(maps);
 }
 
-export { search, data };
+self.onmessage = event => {
+  const { type, data, query, field, isHighlight } = event.data;
+
+  if (type === 'build') {
+    for (const item of data) {
+      index.add(item);
+    }
+
+    self.postMessage({
+      data: 'build-complete',
+    });
+  }
+
+  if (type === 'search') {
+    const result = search(query, field, isHighlight);
+
+    self.postMessage({
+      data: result,
+    });
+  }
+};

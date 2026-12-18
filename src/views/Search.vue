@@ -21,7 +21,7 @@ import Input from '~/components/common/Input.vue';
 import FsList from '~/components/business/FsList.vue';
 import { ref, watch, onActivated, onDeactivated, shallowRef } from 'vue';
 import { useRouter } from 'vue-router';
-import { search, data } from '~/stores/search';
+import { useSearch } from '~/hooks/useSearch';
 import { uniqueRandoms } from '~/utils';
 import { useSaveScrollPosition } from '~/hooks/useSaveScrollPosition';
 import { useRecent } from '~/stores/recent';
@@ -31,6 +31,7 @@ import { useMousetrapBind } from '~/hooks/useMousetrapBind';
 const input = shallowRef(null);
 const router = useRouter();
 const recentStore = useRecent();
+const { search, data } = useSearch();
 let randomRec = ref(uniqueRandoms(0, data.length, 15));
 
 const openMarkdown = item => {
@@ -70,11 +71,15 @@ onActivated(() => {
     () => queryKey.value,
     value => {
       isLoading.value = false;
-      setTimeout(() => {
-        const results = search(value);
-        fsList.value.list = results;
-        isLoading.value = true;
-      }, 0);
+      search(
+        {
+          query: value,
+        },
+        results => {
+          fsList.value.list = results;
+          isLoading.value = true;
+        },
+      );
     },
   );
 });
