@@ -29,12 +29,14 @@ jobs:
           node ./plugins/syncNeutralinoVersion.mjs
           npx neu build
           cp ./neutralino.config.json ./desktop/dist/hymnal-library/
-          cp ./icons/1024-mac.png ./desktop/dist/hymnal-library/icon.png
+          cp ./icons/icon.png ./desktop/dist/hymnal-library/icon.png
+          cp ./icons/app.ico ./desktop/dist/hymnal-library/app.ico
+          tar -cvzf apps.tar.gz ./desktop/dist/hymnal-library/*
 
       - name: Upload Binary File
         uses: actions/upload-artifact@v4
         with:
           name: hymnal-library-desktop-binarys
-          path: ./desktop/dist/hymnal-library/
+          path: apps.tar.gz
           if-no-files-found: error
           retention-days: 7
