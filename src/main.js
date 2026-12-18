@@ -7,9 +7,9 @@ import router from '~/router';
 // #ifdef MOBILE
 import { CapacitorSwipeBackPlugin } from 'capacitor-swipe-back-plugin';
 
-// if (!window.Capacitor.isNativePlatform()) {
-//   throw new Error('not native platform, Unable to initialize.');
-// }
+if (!window.Capacitor.isNativePlatform()) {
+  throw new Error('not native platform, Unable to initialize.');
+}
 window.__Platform__ = window.Capacitor.getPlatform();
 if (window.__Platform__ === 'ios') {
   CapacitorSwipeBackPlugin.enable();
@@ -80,7 +80,7 @@ checkUpdate();
 // #ifdef DESKTOP
 Neutralino.init();
 Neutralino.os.setTray({
-  icon: '/desktop/resources/resources/logo/icon-48.png',
+  icon: '/desktop/resources/resources/logo/app.ico',
   menuItems: [
     { id: 'about', text: '关于' },
     { text: '-' },
