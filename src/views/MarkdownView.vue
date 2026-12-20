@@ -31,6 +31,7 @@
 <script setup>
 import '~/assets/css/marked.css';
 import 'mdui/components/button-icon.js';
+import 'glightbox/dist/css/glightbox.css';
 import { useRouter } from 'vue-router';
 import { Share } from '@capacitor/share';
 import { useRenderMarkdown } from '~/hooks/useRenderMarkdown';

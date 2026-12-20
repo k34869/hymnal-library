@@ -1,4 +1,4 @@
-.markdown-content a[data-fancybox='gallery'] {
+.markdown-content a[data-glightbox='gallery'] {
   display: block;
   width: 100%;
   min-height: 180px;
@@ -56,15 +56,6 @@
   letter-spacing: 1.2px;
 }
 
-.fancybox__dialog button[title='Previous'],
-.fancybox__dialog button[title='Next'] {
-  display: none !important;
-}
-
-.fancybox__dialog .fancybox__backdrop {
-  background-color: rgb(24, 24, 27);
-}
-
-.f-thumbs.is-modern .f-thumbs__slide.is-selected button {
-  border: 2px solid #fff;
+#glightbox-body button.gclose {
+  margin-top: var(--safe-area-inset-top);
 }

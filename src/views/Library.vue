@@ -15,24 +15,21 @@ import FsList from '~/components/business/FsList.vue';
 import PathNavigation from '~/components/business/PathNavigation.vue';
 import { useRouter } from 'vue-router';
 import { useLoadFsList } from '~/hooks/useLoadFsList';
-import { useSettings } from "~/stores/settings";
+import { useSettings } from '~/stores/settings';
 import { useSaveScrollPosition } from '~/hooks/useSaveScrollPosition';
-import { useMousetrapBind } from '~/hooks/useMousetrapBind';
 
-const router = useRouter()
-const { paginationFslist, isLoading, isShowBottomLoading, pathArray } = useLoadFsList()
-const settingsStore = useSettings()
+const router = useRouter();
+const { paginationFslist, isLoading, isShowBottomLoading, pathArray } =
+  useLoadFsList();
+const settingsStore = useSettings();
 
 if (settingsStore.setupPageName !== '资料库') {
   router.push({
-    name: settingsStore.setupPageName
-  })
+    name: settingsStore.setupPageName,
+  });
 }
 
-useSaveScrollPosition()
-useMousetrapBind({
-  'backspace': router.back
-})
+useSaveScrollPosition();
 </script>
 
 <style scoped>

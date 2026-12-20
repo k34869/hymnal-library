@@ -16,7 +16,7 @@ app.mount('#app');
 marked.use({
   renderer: {
     image({ href, text, title }) {
-      return `<a class="skeleton" data-fancybox="gallery" data-src="${href}" ${
+      return `<a class="skeleton" data-glightbox="gallery" href="${href}" ${
         title ? 'title="' + title + '"' : ''
       }><img data-src="${href}" src="" alt="${text}" class="image hidden" /></a>`;
     },

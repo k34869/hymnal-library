@@ -8,9 +8,9 @@ import Navigation from '~/views/Navigation.vue';
 import MarkdownView from '~/views/MarkdownView.vue';
 import Settings from '~/views/Settings.vue';
 import { applyExclude } from '~/stores/keepAliveExclude';
+import { dialogStore } from '~/stores/dialog';
 // #ifdef MOBILE
 import { App as NativeApp } from '@capacitor/app';
-import { dialogStore } from '~/stores/dialog';
 // #endif
 
 const routes = [
@@ -100,11 +100,23 @@ router.beforeEach((to, from) => {
     applyExclude(1);
   }
 
-  // #ifdef MOBILE
-  if (dialogStore.isOpen && window.__Platform__ === 'ios') {
-    dialogStore.close();
+  if (window.__Platform__ !== 'android') {
+    if (dialogStore.isOpen) {
+      dialogStore.close();
+      return false;
+    } else if (
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement
+    ) {
+      document.exitFullscreen();
+      return false;
+    } else if (window.glightboxBody) {
+      window.lightbox.close();
+      return false;
+    }
   }
-  // #endif
 
   // #ifdef DESKTOP
   if (name === 'markdown视图') name = to.query.path.split('/').slice(-1)[0];
@@ -126,6 +138,8 @@ NativeApp.addListener('backButton', ({ canGoBack }) => {
       document.msFullscreenElement
     ) {
       document.exitFullscreen();
+    } else if (window.glightboxBody) {
+      window.lightbox.close();
     } else {
       router.back();
     }

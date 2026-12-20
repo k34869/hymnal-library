@@ -3,7 +3,7 @@ import { useRoute } from 'vue-router';
 import { getMarkdown } from '~/utils/library';
 import { markedParse } from '~/utils/marked';
 import { useViewPortIn } from './useViewPortIn';
-import { getDom } from '~/utils/dom';
+import Glightbox from 'glightbox';
 
 export function useRenderMarkdown(selector) {
   let elements = null;
@@ -36,10 +36,10 @@ export function useRenderMarkdown(selector) {
         title: title.value,
         content,
       });
-      for (const el of html.querySelectorAll('a[data-fancybox=gallery')) {
-        const src = el.getAttribute('data-src');
+      for (const el of html.querySelectorAll('a[data-glightbox=gallery')) {
+        const src = el.getAttribute('href');
         el.setAttribute(
-          'data-src',
+          'href',
           `https://mfbt5siz.cn-nb1.rainapp.top/d/hymnal-library/${pathString.value}/${src}`,
         );
       }
@@ -82,44 +82,23 @@ export function useRenderMarkdown(selector) {
         }
       }
       document.querySelector(selector).appendChild(html);
-      Fancybox.bind('[data-fancybox="gallery"]', {
-        on: {
-          'Carousel.change': fancybox => {
-            const slide = fancybox.getSlide();
-            if (slide.thumbSrc) {
-              return;
-            }
-            const src = slide.triggerEl.getAttribute('data-src');
-            slide.triggerEl.classList.remove('skeleton');
-            slide.thumbSrc = src;
-            slide.thumbEl.setAttribute('src', src);
-            slide.thumbEl.classList.remove('hidden');
-            observer.unobserve(slide.thumbEl);
-            getDom(
-              document,
-              `.fancybox__dialog .f-thumbs .f-thumbs__slide[index="${slide.index}"] img`,
-            ).then(el => {
-              el.src = src;
-              el.classList.remove('has-lazyerror');
-            });
-          },
-        },
-        placeFocusBack: false,
-        Carousel: {
-          Thumbs: true,
-          Toolbar: {
-            display: {
-              left: [],
-              middle: [],
-              right: [],
-            },
-          },
-          Zoomable: {
-            Panzoom: {
-              mouseMoveFactor: 1.1,
-            },
-          },
-        },
+      const openHandler = event => {
+        if (event.target.classList.contains('ginner-container')) {
+          window.lightbox.close();
+        }
+      };
+      window.lightbox = Glightbox({
+        selector: '[data-glightbox="gallery"]',
+        openEffect: 'fade',
+        slideEffect: 'fade',
+      });
+      window.lightbox.on('open', () => {
+        window.glightboxBody = document.querySelector('#glightbox-body');
+        window.glightboxBody.addEventListener('click', openHandler);
+      });
+      window.lightbox.on('close', () => {
+        window.glightboxBody.removeEventListener('click', openHandler);
+        window.glightboxBody = null;
       });
     });
   });
@@ -134,7 +113,7 @@ export function useRenderMarkdown(selector) {
       }
       elements.remove();
       elements = null;
-      Fancybox.unbind('[data-fancybox="gallery"]');
+      window.lightbox.destroy();
       directory.value = '';
       title.value = '';
     }
