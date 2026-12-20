@@ -46,6 +46,8 @@ marked.use({
 });
 
 Mousetrap.bind('enter', e => {
+  e.preventDefault();
+  e.stopPropagation();
   if (
     e.target.nodeName === 'MDUI-BUTTON-ICON' ||
     e.target.nodeName === 'MDUI-BUTTON'

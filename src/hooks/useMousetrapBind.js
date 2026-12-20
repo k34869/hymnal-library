@@ -13,7 +13,11 @@ export function useMousetrapBind(keyMaps) {
           Mousetrap.bind(i.toString(), keyMaps[key]);
         }
       } else {
-        Mousetrap.bind(key, keyMaps[key]);
+        Mousetrap.bind(key, (e, c) => {
+          e.preventDefault();
+          e.stopPropagation();
+          keyMaps[key](e, c);
+        });
       }
     }
   };
@@ -21,6 +25,8 @@ export function useMousetrapBind(keyMaps) {
   const unbind = () => {
     Mousetrap.reset();
     Mousetrap.bind('enter', e => {
+      e.preventDefault();
+      e.stopPropagation();
       if (
         e.target.nodeName === 'MDUI-BUTTON-ICON' ||
         e.target.nodeName === 'MDUI-BUTTON'
