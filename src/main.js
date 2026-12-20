@@ -76,15 +76,29 @@ checkUpdate();
 // #endif
 
 // #ifdef DESKTOP
+function isEditable(event) {
+  const path = event.composedPath();
+
+  return path.some(node => {
+    if (node?.nodeType !== 1) return false;
+
+    return node.matches('input, textarea, select') || node.isContentEditable;
+  });
+}
 document.addEventListener(
   'keydown',
   event => {
     if (
-      (event.altKey || event.metaKey) &&
+      (event.altKey || event.metaKey || event.ctrlKey) &&
       (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
     ) {
       event.preventDefault();
       event.stopPropagation();
+    } else if (event.key === 'Backspace') {
+      if (!isEditable(event)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
     }
   },
   true,

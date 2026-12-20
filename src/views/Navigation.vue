@@ -206,7 +206,10 @@ useMousetrapBind({
   numbers: (e, combo) => {
     toNumber.value = String(parseInt(toNumber.value + combo));
   },
-  'ctrl+backspace': backspaceNumber,
+  backspace: backspaceNumber,
+  'ctrl+backspace': () => {
+    toNumber.value = '0';
+  },
   'ctrl+enter': submit,
 });
 </script>
