@@ -9,6 +9,7 @@
 
 <script setup>
 import '~/assets/css/markedWww.css';
+import 'glightbox/dist/css/glightbox.css';
 import 'mdui/components/button-icon.js';
 import { useRenderMarkdown } from '~/hooks/useRenderMarkdown';
 

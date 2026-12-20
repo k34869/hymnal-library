@@ -29,6 +29,10 @@ export function useMousetrapBind(keyMaps) {
       }
       document.activeElement.click();
     });
+    Mousetrap.bind('backspace', event => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
   };
 
   if (keepAliveExclude.value.includes(route.name)) {

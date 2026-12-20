@@ -54,6 +54,10 @@ Mousetrap.bind('enter', e => {
   }
   document.activeElement.click();
 });
+Mousetrap.bind('backspace', event => {
+  event.preventDefault();
+  event.stopPropagation();
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -76,15 +80,6 @@ checkUpdate();
 // #endif
 
 // #ifdef DESKTOP
-function isEditable(event) {
-  const path = event.composedPath();
-
-  return path.some(node => {
-    if (node?.nodeType !== 1) return false;
-
-    return node.matches('input, textarea, select') || node.isContentEditable;
-  });
-}
 document.addEventListener(
   'keydown',
   event => {
@@ -94,11 +89,6 @@ document.addEventListener(
     ) {
       event.preventDefault();
       event.stopPropagation();
-    } else if (event.key === 'Backspace') {
-      if (!isEditable(event)) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
     }
   },
   true,
