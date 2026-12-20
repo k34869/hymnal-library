@@ -60,6 +60,19 @@ Mousetrap.bind('backspace', event => {
   event.preventDefault();
   event.stopPropagation();
 });
+document.addEventListener(
+  'keydown',
+  event => {
+    if (
+      (event.altKey || event.metaKey || event.ctrlKey) &&
+      (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  },
+  true,
+);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -82,20 +95,6 @@ checkUpdate();
 // #endif
 
 // #ifdef DESKTOP
-document.addEventListener(
-  'keydown',
-  event => {
-    if (
-      (event.altKey || event.metaKey || event.ctrlKey) &&
-      (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
-    ) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-  },
-  true,
-);
-
 Neutralino.init();
 Neutralino.computer.getArch().then(arch => {
   if (NL_OS === 'Linux' && arch === 'x64') {
