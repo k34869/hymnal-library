@@ -2,7 +2,7 @@
   "name": "hymnal-library",
   "private": true,
   "author": "k34869",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "type": "module",
   "scripts": {
     "serve:www": "cross-env VITE_TARGET=www vite",
