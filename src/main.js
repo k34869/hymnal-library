@@ -76,6 +76,45 @@ checkUpdate();
 // #endif
 
 // #ifdef DESKTOP
+document.addEventListener(
+  'keydown',
+  event => {
+    if (
+      (event.altKey &&
+        (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) ||
+      event.key === 'Backspace'
+    ) {
+      const target = event.target;
+
+      // 输入框、文本域允许正常删除
+      const isEditable =
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target.closest('[contenteditable="true"]') ||
+          (target.tagName === 'INPUT' &&
+            ![
+              'button',
+              'checkbox',
+              'radio',
+              'submit',
+              'reset',
+              'file',
+              'image',
+              'color',
+              'range',
+              'hidden',
+            ].includes(target.type)) ||
+          target.tagName === 'TEXTAREA');
+
+      if (!isEditable) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }
+  },
+  true,
+);
+
 Neutralino.init();
 Neutralino.computer.getArch().then(arch => {
   if (NL_OS === 'Linux' && arch === 'x64') {
