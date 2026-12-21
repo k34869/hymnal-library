@@ -69,8 +69,6 @@ export function useRenderMarkdown(selector) {
         const src = el.getAttribute('data-src');
         const lazyMedia = () => {
           el.removeEventListener('play', lazyMedia);
-          el.setAttribute('src', '');
-          el.setAttribute('src', '/resources/silent.mp3');
           el.setAttribute(
             'src',
             `https://mfbt5siz.cn-nb1.rainapp.top/d/hymnal-library/${pathString.value}/${src}`,
